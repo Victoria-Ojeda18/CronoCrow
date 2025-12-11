@@ -1,0 +1,135 @@
+# CronoCrown — Gestión Inteligente de Personal para Empleadores
+
+## ¿Qué es CronoCrown?
+
+**CronoCrown** es una aplicación móvil diseñada específicamente para **empleadores** que necesitan gestionar de forma eficiente y digital a su personal: asignar **días libres**, **vacaciones**, controlar **horarios de entrada y salida**, y llevar un registro claro de la **asistencia diaria**.
+
+Nació de una necesidad real: un bar en San Martín de los Andes con 15 empleados que gestionaba todo en papel, generando desorden, pérdida de información y pérdida de tiempo. CronoCrown soluciona eso con una interfaz intuitiva, accesible desde el móvil, y pensada para usuarios sin conocimientos técnicos.
+
+---
+
+##  Antecedentes
+
+No se encontraron aplicaciones similares en el mercado que se enfoquen específicamente en la **gestión simple y económica para pequeños empleadores** (gastronomía, comercios, fábricas, etc.). Los sistemas existentes suelen ser costosos, complejos y requieren mantenimiento caro. CronoCrown busca llenar ese vacío con una solución **accesible, funcional y fácil de usar**.
+
+---
+
+##  Justificación
+
+La gestión manual de horarios, vacaciones y asistencia es ineficiente y propensa a errores. Con CronoCrown:
+
+-  Se elimina el uso del papel.
+-  Se reduce el riesgo de pérdida de información.
+-  Se mejora la comunicación entre empleador y empleados.
+-  Se ahorra tiempo valioso en tareas administrativas.
+-  Se facilita la toma de decisiones con filtros y reportes.
+
+Ideal para rubros como **gastronomía, retail, talleres, fábricas pequeñas**, donde la organización digital suele ser escasa o inexistente.
+
+---
+
+##  Objetivos
+
+### Objetivo General
+Desarrollar una aplicación móvil que permita a los empleadores gestionar digitalmente a su personal, reemplazando los métodos manuales y mejorando la eficiencia operativa.
+
+### Objetivos Específicos
+-  Gestionar empleados: alta, edición y eliminación de datos personales y laborales.
+-  Asignar y visualizar días libres y vacaciones.
+-  Registrar y controlar horarios de entrada y salida.
+-  Implementar un sistema de notificaciones automáticas (ej: recordatorios, aprobaciones).
+-  Permitir a los empleados solicitar días libres/vacaciones y ver su estado.
+-  Filtrar empleados por fecha, turno, ausencias, etc.
+-  Diseñar una interfaz intuitiva y optimizada para móviles.
+-  Garantizar seguridad y privacidad de los datos.
+
+---
+
+##  Investigación de Usuario
+
+**Cliente/Usuario Principal:** Encargado de un bar en San Martín de los Andes (calle Belgrano), con 10 años de trayectoria y aproximadamente 15 empleados (12 fijos + eventuales).
+
+**Problema detectado:**
+> “Se me complica organizar a los empleados, nunca están claras las fechas de vacaciones o días libres, y pierdo mucho tiempo anotando en papel.”
+
+**Entrevistas y cuestionarios:**
+-  [Formulario de entrevista](https://docs.google.com/forms/d/e/1FAIpQLScde5NQWWhJJiBo_296RvrbftP-S4A0v1T2apNEA9k_Z0k3qQ/viewform?usp=dialog)
+-  [Respuestas del cliente](https://docs.google.com/spreadsheets/d/14OlmUTTnjMYfy_aPgV9wXwl2RkEjDCPgfC6vm3Qn11o/edit?usp=sharing)
+
+---
+
+##  Requisitos Funcionales
+
+###  Para el Empleador
+- Agregar empleados al sistema con datos personales y laborales.
+- Asignar días libres y vacaciones.
+- Consultar historial de ausencias por empleado.
+- Visualizar y editar horarios de entrada/salida.
+- Registrar asistencia manual o automática.
+- Recibir notificaciones si un empleado no marca su entrada/salida.
+- Gestionar permisos (vista restringida por rol).
+- Filtrar empleados por fecha, turno, vacaciones, etc.
+
+###  Para el Empleado
+- Ver sus días libres y vacaciones asignados.
+- Registrar su entrada y salida diaria.
+- Consultar historial de asistencia.
+- Recibir notificaciones de asignaciones o cambios.
+- Solicitar días libres o vacaciones desde la app.
+- Ver estado de sus solicitudes (pendientes/aprobadas/rechazadas).
+
+---
+
+##  Requisitos No Funcionales
+
+### Usabilidad
+- Interfaz intuitiva y simple.
+- Optimizada para móviles (iOS y Android).
+- Validación de formularios para evitar errores.
+
+### Seguridad
+- Login con usuario y contraseña (Firebase Auth).
+- Datos protegidos y accesibles solo por rol.
+- Sin acceso cruzado entre empleados.
+
+### Factibilidad Técnica
+- **Frontend:** React Native + Expo
+- **Backend:** Node.js + Express o Firebase Functions
+- **Base de datos:** Firebase Firestore o SQLite (offline-first)
+- **Autenticación:** Firebase Authentication
+- **Notificaciones Push:** Firebase Cloud Messaging (FCM) / Expo Notifications
+- **Offline Support:** Sincronización local → cloud
+
+---
+
+##  Factibilidad Económica
+
+| Concepto               | Costo Estimado |
+|------------------------|----------------|
+| Desarrollo (5h/semana x 12 semanas x $10 USD) | $600 USD |
+| Hosting anual          | $50 USD        |
+| Mantenimiento mensual  | $50 USD/mes    |
+| Diseño de interfaz     | $15 USD        |
+| Dominio + Hosting web  | $23 USD        |
+| Publicación en Stores  | $50 USD        |
+| **Total estimado**     | **$788 USD**   |
+
+---
+
+##  Factibilidad Operativa
+
+ Totalmente viable. El cliente ya usa herramientas digitales básicas (Google Forms), lo que facilita la adopción.  
+ Los empleados mostraron interés en usar una app para gestionar sus solicitudes.  
+ La app está pensada para funcionar desde el celular, sin necesidad de PC ni conocimientos técnicos.  
+ El mantenimiento es bajo y escalable.
+
+---
+
+##  Tecnologías Utilizadas
+
+- **Frontend:** React Native + Expo
+- **Backend:** Firebase (Auth, Firestore, Cloud Functions, FCM)
+- **Gestión de estado:** Context API o Redux (opcional)
+- **Diseño UI:** React Native Paper / NativeBase
+- **Offline:** AsyncStorage + sincronización diferida
+- **Publicación:** app Store + Google Play Store
